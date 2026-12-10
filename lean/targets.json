@@ -24,6 +24,30 @@
           "value": "这个猜想检验八顶点图上的有限步精确平均是否要求图含有特定的生成子图。"
         }
       },
+      "review": {
+        "boundary_cases": "Connectedness ensures a nonempty edge set, general position rules out initial consensus, and every equal-opinion update still counts as a step.",
+        "correspondence": {
+          "conclusion": "The probability of existence of a finite consensus step is zero for each graph and state in scope.",
+          "correspondence": "Every legal finite word has positive probability under independent uniform draws. Finite-step impossibility therefore corresponds exactly to zero measure.",
+          "definitions": "Use equation (1) for averages, equation (3) for general position and the spanning three-cube described in Section VII.",
+          "hypotheses": "Quantify over connected simple graphs on eight vertices without a spanning three-cube and all general-position real states, with equal-rate edge choices.",
+          "reviewer": "site-review-xgH2_HtOz51qInM6y0hvyB485lQ98lZcjxpJuVUl2N4",
+          "scope": "The fixed claim is the necessity direction at dimension three. The cube minimality and classification questions have separate coordinates in Section VII.",
+          "source_statement": "Section VII, page 8, second sentence of the Conjecture, restricted to its necessity clause on graphs of order eight."
+        },
+        "dependencies": "The frozen target imports Mathlib for simple graphs, real arithmetic, finite sums and the product probability law. The separate disproof cites the pinned TrureTuring result.",
+        "domains": "Vertices range over Fin 8, states over real opinion vectors, general-position coefficients over integers, and draw indices over natural numbers.",
+        "evidence": {
+          "audit_sha256": "5dd1425221fe168419536b418eeae14257582691800bcc7639822e29ffab2fc3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "de59ebfe7f5ec4f2a66e4441f690bf3c596345cf2227f7e3119a5bc2e0485388"
+        },
+        "nonvacuity": "The fixed upstream source exhibits a connected cube-free graph and proves that general-position assignments exist.",
+        "preparer": "site-publication-a348dd29ec6a263ee2a98a216e6ae1431ca1fda9",
+        "reviewer": "site-review-xgH2_HtOz51qInM6y0hvyB485lQ98lZcjxpJuVUl2N4",
+        "source_sha256": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6",
+        "target_digest": "eadcacf51a92d13465606e71a200617b95d8af67db250c8e4bbd8de00f95f880"
+      },
       "source": {
         "authors": [
           "P. L. Krapivsky",
@@ -35,7 +59,7 @@
         "revision": "a348dd29ec6a263ee2a98a216e6ae1431ca1fda9",
         "sha256": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eadcacf51a92d13465606e71a200617b95d8af67db250c8e4bbd8de00f95f880"
     }
   }
