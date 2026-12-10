@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-034259-19F7-KrapivskyPlakhovSpanningCubeNecessityEight",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a connected simple graph on eight vertices. Suppose $G$ has no spanning subgraph isomorphic to the three-dimensional cube $Q_3$. For every initial assignment of real opinions in general position, the probability that the process ever reaches consensus after finitely many updates is zero.",
+          "title": "Krapivsky–Plakhov spanning-cube necessity conjecture on eight vertices",
+          "value": "The conjecture asks whether the possibility of exact finite-time averaging on eight vertices forces a particular spanning subgraph."
+        },
+        "zh": {
+          "statement": "设 $G$ 是一个八顶点连通简单图，且没有与三维立方体图 $Q_3$ 同构的生成子图。对每组处于一般位置的实数初始意见，该过程在有限次更新后达到共识的概率为零。",
+          "title": "Krapivsky–Plakhov 关于八顶点图有限时间共识的生成立方体必要性猜想",
+          "value": "这个猜想检验八顶点图上的有限步精确平均是否要求图含有特定的生成子图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "P. L. Krapivsky",
+          "A. Yu. Plakhov"
+        ],
+        "locator": "§VII, p. 8, Conjecture, second sentence, restricted to N = 2³ = 8. The next paragraph specifies connected graphs and general position. See §I, p. 1, Eq. (1) for the update, §I, p. 2, Eq. (3) for general position, and §VII, p. 7 for equal rates on unordered edges.",
+        "path": "README.md",
+        "prior_credit": "Krapivsky and Plakhov posed the necessity claim in §VII. Shi, Li, Johansson and Johansson describe the arbitrary-matching averaging construction in §2.4 of Finite-time Convergent Gossiping. The fixed TrureTuring result refutes the eight-vertex necessity claim by exhibiting a connected cube-free graph with almost-sure finite consensus.",
+        "revision": "a348dd29ec6a263ee2a98a216e6ae1431ca1fda9",
+        "sha256": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6"
+      },
+      "state": "preparing",
+      "target_digest": "eadcacf51a92d13465606e71a200617b95d8af67db250c8e4bbd8de00f95f880"
+    }
+  }
 }
