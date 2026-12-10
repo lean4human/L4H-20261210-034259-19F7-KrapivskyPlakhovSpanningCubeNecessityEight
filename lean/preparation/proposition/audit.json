@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Relabelling preserves adjacency and connectedness. The choice k = 3 fixes the graph order at eight.",
+      "clause": "graph-domain",
+      "conclusion": "The graph binder and connectivity premise delimit the subsequent quantification over initial opinions.",
+      "definitions": "SimpleGraph supplies symmetric, irreflexive adjacency on exactly eight vertices. Labelling by Fin 8 covers every graph of that order up to relabelling.",
+      "dependencies": "Vertex is defined as Fin 8 in the frozen target. SimpleGraph and its connectedness predicate come from Mathlib.",
+      "hypotheses": "The opening of Section VII imposes simple connected graphs, and the paragraph after the conjecture repeats connectedness.",
+      "nonvacuity": "Connected eight-vertex graphs exist. The archived counterexample also meets the spanning-cube exclusion.",
+      "quantifiers": "The quantifier ranges over all simple graphs on Fin 8 and requires G.Connected for each graph under consideration.",
+      "scope_and_credit": "Krapivsky and Plakhov state the graph hypothesis in arXiv v3, Section VII, pages 7 and 8. This import fixes the order at eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph may still contain a spanning cube when it has extra edges. The exclusion applies to all possible vertex bijections.",
+      "clause": "no-spanning-cube",
+      "conclusion": "Cube exclusion is a premise of the zero-probability implication. The source’s probability-one direction concerns graphs that contain the cube.",
+      "definitions": "HasSpanningCube holds when a vertex equivalence carries every edge of the Boolean three-cube to an edge of G.",
+      "dependencies": "The hypothesis uses the local HasSpanningCube predicate and the three-coordinate cube adjacency.",
+      "hypotheses": "The second sentence of the conjecture applies to the other graphs of order 2^k, outside the first sentence’s spanning-cube class.",
+      "nonvacuity": "The frozen hypotheses admit connected cube-free graphs. The fixed upstream file certifies such a witness.",
+      "quantifiers": "For each connected graph on eight vertices, the negated existential excludes every spanning cube labelling.",
+      "scope_and_credit": "The exclusion comes from the second sentence of the authors’ conjecture, specialized to k = 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical bit strings fail cubeAdjacent. Extra edges of G are allowed by the forward adjacency implication.",
+      "clause": "cube-definition",
+      "conclusion": "The image of the cube edges under the vertex bijection is a spanning subgraph of G isomorphic to C_3.",
+      "definitions": "CubeVertex 3 is three Boolean coordinates with a terminal Unit. The recursion counts exactly one differing coordinate.",
+      "dependencies": "The equivalence notation supplies a vertex bijection and G.Adj supplies the ambient graph edge relation.",
+      "hypotheses": "The first sentence of the conjecture takes C_k as a spanning graph inside G. The antecedent uses this containment with k = 3.",
+      "nonvacuity": "The usual three-cube satisfies the predicate under the natural labelling, while the archived witness fails it.",
+      "quantifiers": "One bijection must work simultaneously for every pair of cube vertices that differ in one coordinate.",
+      "scope_and_credit": "The paper denotes the cube C_k on page 8. The README uses Q_3 for the same graph specialized to dimension three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge set of a connected graph on eight vertices is finite and nonempty. Later draws can select an edge again.",
+      "clause": "edge-draws",
+      "conclusion": "The product law supplies the probability of the finite consensus event after indexing coordinates in chronological order.",
+      "definitions": "Edge G is the subtype of unordered edges. The product uses uniformOn Set.univ at each coordinate.",
+      "dependencies": "The quotient-remainder equivalence Nat.divModEquiv 12 enumerates the product coordinates once each. The block size is an indexing choice.",
+      "hypotheses": "Section VII assumes equal rates for eligible edges. The discrete sequence samples uniformly from those edges at each update.",
+      "nonvacuity": "Every valid prescribed word of finitely many edges determines a cylinder of strictly positive probability.",
+      "quantifiers": "Each chronological draw has the same uniform law and every finite family of distinct draws is independent.",
+      "scope_and_credit": "The model is the equal-rate compromise process of Section VII, page 7, with the discrete selection convention of Section IV.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the endpoints already agree, the update is an identity on the state and still counts as one draw.",
+      "clause": "pair-update",
+      "conclusion": "run iterates these updates from the original state in draw order, using exactly one selected edge per step.",
+      "definitions": "updatePair takes both opinions from the same input state. Sym2.lift makes the update independent of endpoint order.",
+      "dependencies": "The update uses real arithmetic, the unordered pair type Sym2, the edge subtype, and the recursively defined run.",
+      "hypotheses": "Equation (1) uses two distinct selected neighbours and updates their real opinions by averaging the two pre-update values.",
+      "nonvacuity": "Every edge in Edge G is a valid pair of distinct neighbours and the arithmetic mean exists for any real state.",
+      "quantifiers": "At every update both endpoints are assigned the same arithmetic mean, and every other vertex retains its old opinion.",
+      "scope_and_credit": "The update is Krapivsky and Plakhov’s equation (1), with graph edges supplying the allowed neighbour pairs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant initial state fails the condition because two distinct vertices can carry opposite nonzero coefficients.",
+      "clause": "general-position",
+      "conclusion": "The premise GeneralPosition x allows the zero-probability conclusion to be asserted for that arbitrary initial assignment.",
+      "definitions": "State assigns a real opinion to each vertex. Integer coefficients are cast to the reals only in the weighted sum.",
+      "dependencies": "The target uses finite sums over Fin 8 with integer and real arithmetic and a pointwise zero conclusion.",
+      "hypotheses": "Equation (3) supplies the standing general-position condition on the initial assignment, which the conjecture paragraph repeats.",
+      "nonvacuity": "The archived upstream declaration general_position_exists explicitly witnesses the nonempty class of initial states.",
+      "quantifiers": "Every integer family over all eight vertices is tested. If both finite sums vanish then each coefficient is zero.",
+      "scope_and_credit": "The two vanishing sums and the trivial integer solution are exactly the authors’ definition in Section I, page 2, equation (3).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean permits step zero. Equation (3) excludes constant initial states, so only positive indices can witness consensus in scope.",
+      "clause": "finite-consensus",
+      "conclusion": "The event is the union over finite step indices of all tapes attaining consensus at the given index.",
+      "definitions": "ReachesConsensus compares all eight opinions to the opinion at vertex 0, which is equivalent to pairwise equality.",
+      "dependencies": "Each fixed-step event depends on a finite prefix of draws, so the union is measurable under the product law.",
+      "hypotheses": "The state at each step comes from the previous state by equation (1), and the graph hypotheses keep the edge law well-defined.",
+      "nonvacuity": "Consensus is an absorbing configuration. The fixed upstream witness shows a graph and initial state whose event has probability one.",
+      "quantifiers": "For a fixed initial state and tape, one common finite step must witness equality for every vertex.",
+      "scope_and_credit": "The paper studies equality of all opinions after finitely many compromise events, as stated in Section I and Section VII.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier over finite step indices has no uniform bound. Its witness must give equality in the state at that index.",
+      "clause": "universal-zero",
+      "conclusion": "Every fixed finite word has positive cylinder probability, so any successful finite word would give positive measure. Thus probability zero expresses the source’s finite-step impossibility.",
+      "definitions": "tapeLaw gives the measure of the measurable event defined by a finite equality witness in ReachesConsensus.",
+      "dependencies": "The assertion uses finite-prefix dynamics and the independent product of uniform laws on the unordered graph edges.",
+      "hypotheses": "The hypotheses are connectedness, absence of a spanning three-cube and equation (3) for the initial state, under the stated edge dynamics.",
+      "nonvacuity": "The archived disproof exhibits a connected cube-free graph and a general-position initial state with event measure one.",
+      "quantifiers": "After the arbitrary eligible graph is fixed, the assertion holds for every general-position real initial assignment.",
+      "scope_and_credit": "Krapivsky and Plakhov posed the necessity assertion in Section VII, page 8. TrureTuring supplies the fixed formal disproof of this eight-vertex case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "de59ebfe7f5ec4f2a66e4441f690bf3c596345cf2227f7e3119a5bc2e0485388",
+  "repository": "lean4human/L4H-20261210-034259-19F7-KrapivskyPlakhovSpanningCubeNecessityEight",
+  "reviewer_operation": "site-review-xgH2_HtOz51qInM6y0hvyB485lQ98lZcjxpJuVUl2N4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target account for every part of the eight-vertex necessity sentence in Section VII, page 8, including the graph convention from page 7, equation (1) for pair updates and equation (3) for general position. The spanning-cube premise, all graph and opinion quantifiers, and the finite-step event match. A successful finite word would have strictly positive cylinder probability, giving equivalence of the probability-zero conclusion with the source’s impossibility wording.",
+  "source_digest": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6",
+  "target_id": "proposition"
+}
