@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a connected simple graph on eight vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (G : SimpleGraph Vertex), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $G$ has no spanning subgraph isomorphic to the three-dimensional cube $Q_3$.",
+      "id": "no-spanning-cube",
+      "lean_fragment": "G.Connected → ¬ HasSpanningCube G →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A spanning cube is given by a bijection from $\\{0,1\\}^3$ to $V(G)$ that maps every pair differing in one coordinate to an edge of $G$.",
+      "id": "cube-definition",
+      "lean_fragment": "∃ f : CubeVertex 3 ≃ Vertex, ∀ u v, cubeAdjacent 3 u v → G.Adj (f u) (f v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each step, independently choose an unordered edge $\\{i,j\\}$ uniformly from $E(G)$.",
+      "id": "edge-draws",
+      "lean_fragment": "Measure.infinitePi (fun _ : ℕ => Measure.infinitePi (fun _ : Fin 12 => edgeLaw G))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Replace both endpoint opinions simultaneously by $(x_i+x_j)/2$, computed from their values just before the update, and leave all other opinions unchanged.",
+      "id": "pair-update",
+      "lean_fragment": "if v = a ∨ v = b then (x a + x b) / 2 else x v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An initial opinion vector $x=(x_i)_{i\\in V(G)}$ is in general position if, for every integer family $(z_i)_{i\\in V(G)}$, the two equalities $\\sum_{i\\in V(G)} z_i=0$ and $\\sum_{i\\in V(G)} z_i x_i=0$ imply $z_i=0$ for all $i$.",
+      "id": "general-position",
+      "lean_fragment": "∀ z : Vertex → ℤ, (∑ i, z i) = 0 → (∑ i, (z i : ℝ) * x i) = 0 → ∀ i, z i = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consensus means that all eight opinions are equal.",
+      "id": "finite-consensus",
+      "lean_fragment": "∃ n : ℕ, ∀ v : Vertex, run ω x n v = run ω x n 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every initial assignment of real opinions in general position, the probability that the process ever reaches consensus after finitely many updates is zero.",
+      "id": "universal-zero",
+      "lean_fragment": "∀ x : State, GeneralPosition x → tapeLaw G {ω | ReachesConsensus x ω} = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a348dd29ec6a263ee2a98a216e6ae1431ca1fda9",
+  "reading": {
+    "en": {
+      "contribution": "This target isolates the necessity implication on eight vertices and states the probability of finite consensus as a measurable event.",
+      "credit": "P. L. Krapivsky and A. Yu. Plakhov posed the conjecture in arXiv:2509.01024v3. Shi, Li, Mikael Johansson and Karl H. Johansson give the earlier arbitrary-matching construction. TrureTuring provides the fixed Lean disproof of the eight-vertex case.",
+      "motivation": "The authors ask which graph structures force or prevent exact finite-time consensus under random pairwise averaging.",
+      "statement": "Let $G$ be a connected simple graph on eight vertices. Suppose $G$ has no spanning subgraph isomorphic to the three-dimensional cube $Q_3$. For every initial assignment of real opinions in general position, the probability that the process ever reaches consensus after finitely many updates is zero.",
+      "title": "Krapivsky–Plakhov spanning-cube necessity conjecture on eight vertices"
+    },
+    "zh": {
+      "contribution": "冻结目标固定八顶点情形的必要性断言，把有限步达到共识写成独立均匀抽边下的可测事件。",
+      "credit": "P. L. Krapivsky 与 A. Yu. Plakhov 在 arXiv:2509.01024v3 提出猜想。Shi、Li、Mikael Johansson 与 Karl H. Johansson 给出了较早的任意匹配平均构造。TrureTuring 提供八顶点命题的固定 Lean 否证。",
+      "motivation": "作者研究在随机选边并平均两个端点意见的过程中，哪些图结构允许在有限步达到完全共识。",
+      "statement": "设 $G$ 是一个八顶点连通简单图，且没有与三维立方体图 $Q_3$ 同构的生成子图。对每组处于一般位置的实数初始意见，该过程在有限次更新后达到共识的概率为零。",
+      "title": "Krapivsky–Plakhov 关于八顶点图有限时间共识的生成立方体必要性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-034259-19F7-KrapivskyPlakhovSpanningCubeNecessityEight",
+  "review_scope": {
+    "boundary_cases": "Connectedness ensures a nonempty edge set, general position rules out initial consensus, and every equal-opinion update still counts as a step.",
+    "correspondence": {
+      "conclusion": "The probability of existence of a finite consensus step is zero for each graph and state in scope.",
+      "correspondence": "Every legal finite word has positive probability under independent uniform draws. Finite-step impossibility therefore corresponds exactly to zero measure.",
+      "definitions": "Use equation (1) for averages, equation (3) for general position and the spanning three-cube described in Section VII.",
+      "hypotheses": "Quantify over connected simple graphs on eight vertices without a spanning three-cube and all general-position real states, with equal-rate edge choices.",
+      "reviewer": "site-review-xgH2_HtOz51qInM6y0hvyB485lQ98lZcjxpJuVUl2N4",
+      "scope": "The fixed claim is the necessity direction at dimension three. The cube minimality and classification questions have separate coordinates in Section VII.",
+      "source_statement": "Section VII, page 8, second sentence of the Conjecture, restricted to its necessity clause on graphs of order eight."
+    },
+    "dependencies": "The frozen target imports Mathlib for simple graphs, real arithmetic, finite sums and the product probability law. The separate disproof cites the pinned TrureTuring result.",
+    "domains": "Vertices range over Fin 8, states over real opinion vectors, general-position coefficients over integers, and draw indices over natural numbers.",
+    "nonvacuity": "The fixed upstream source exhibits a connected cube-free graph and proves that general-position assignments exist.",
+    "preparer": "site-publication-a348dd29ec6a263ee2a98a216e6ae1431ca1fda9",
+    "reviewer": "site-review-xgH2_HtOz51qInM6y0hvyB485lQ98lZcjxpJuVUl2N4",
+    "source_sha256": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6",
+    "target_digest": "eadcacf51a92d13465606e71a200617b95d8af67db250c8e4bbd8de00f95f880"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. L. Krapivsky",
+      "A. Yu. Plakhov"
+    ],
+    "locator": "§VII, p. 8, Conjecture, second sentence, restricted to N = 2³ = 8. The next paragraph specifies connected graphs and general position. See §I, p. 1, Eq. (1) for the update, §I, p. 2, Eq. (3) for general position, and §VII, p. 7 for equal rates on unordered edges.",
+    "path": "README.md",
+    "prior_credit": "Krapivsky and Plakhov posed the necessity claim in §VII. Shi, Li, Johansson and Johansson describe the arbitrary-matching averaging construction in §2.4 of Finite-time Convergent Gossiping. The fixed TrureTuring result refutes the eight-vertex necessity claim by exhibiting a connected cube-free graph with almost-sure finite consensus.",
+    "revision": "a348dd29ec6a263ee2a98a216e6ae1431ca1fda9",
+    "sha256": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6"
+  },
+  "source_digest": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6",
+  "sources": {
+    "README.md": {
+      "sha256": "5c8d9f592306a2b31b428468e6c42ccfb664ed06aca05d73f2c66654c40447e6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory\nopen scoped BigOperators ENNReal\n\nprivate abbrev Vertex := Fin 8\nprivate abbrev State := Vertex → ℝ\nprivate abbrev Edge (G : SimpleGraph Vertex) := G.edgeSet\nprivate abbrev Tape (G : SimpleGraph Vertex) := ℕ → Fin 12 → Edge G\n\nprivate instance (G : SimpleGraph Vertex) : MeasurableSpace (Edge G) := ⊤\nprivate instance (G : SimpleGraph Vertex) : MeasurableSingletonClass (Edge G) :=\n  ⟨fun _ => trivial⟩\n\n/-- General position as in equation (3) of the paper. -/\nprivate def GeneralPosition (x : State) : Prop :=\n  ∀ z : Vertex → ℤ, (∑ i, z i) = 0 → (∑ i, (z i : ℝ) * x i) = 0 → ∀ i, z i = 0\n\nprivate abbrev CubeVertex : ℕ → Type\n  | 0 => Unit\n  | n + 1 => Bool × CubeVertex n\n\n/-- Two bit strings are adjacent when they differ in exactly one coordinate. -/\nprivate def cubeAdjacent : (n : ℕ) → CubeVertex n → CubeVertex n → Prop\n  | 0, _, _ => False\n  | n + 1, (b, x), (c, y) => (b = c ∧ cubeAdjacent n x y) ∨ (b ≠ c ∧ x = y)\n\nprivate def HasSpanningCube (G : SimpleGraph Vertex) : Prop :=\n  ∃ f : CubeVertex 3 ≃ Vertex, ∀ u v, cubeAdjacent 3 u v → G.Adj (f u) (f v)\n\nprivate noncomputable def updatePair (a b : Vertex) (x : State) (v : Vertex) : ℝ :=\n  if v = a ∨ v = b then (x a + x b) / 2 else x v\n\nprivate noncomputable def average (e : Sym2 Vertex) : State → State :=\n  Sym2.lift ⟨updatePair, fun a b => by\n    funext x v\n    simp only [updatePair, or_comm, add_comm]⟩ e\n\nprivate def draw {G : SimpleGraph Vertex} (ω : Tape G) (n : ℕ) : Edge G :=\n  ω (Nat.divModEquiv 12 n).1 (Nat.divModEquiv 12 n).2\n\nprivate noncomputable def run {G : SimpleGraph Vertex} (ω : Tape G) (x : State) : ℕ → State\n  | 0 => x\n  | n + 1 => average (draw ω n).val (run ω x n)\n\nprivate def ReachesConsensus {G : SimpleGraph Vertex} (x : State) (ω : Tape G) : Prop :=\n  ∃ n : ℕ, ∀ v : Vertex, run ω x n v = run ω x n 0\n\nopen scoped Classical\n\nprivate noncomputable def edgeLaw (G : SimpleGraph Vertex) : Measure (Edge G) :=\n  uniformOn Set.univ\n\n/-- The independent uniform edge draws are indexed in blocks of twelve. -/\nprivate noncomputable def tapeLaw (G : SimpleGraph Vertex) : Measure (Tape G) :=\n  Measure.infinitePi (fun _ : ℕ => Measure.infinitePi (fun _ : Fin 12 => edgeLaw G))\n\n/-- The eight-vertex necessity clause of the Krapivsky–Plakhov conjecture. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (G : SimpleGraph Vertex), G.Connected → ¬ HasSpanningCube G →\n    ∀ x : State, GeneralPosition x → tapeLaw G {ω | ReachesConsensus x ω} = 0\n",
+    "state": "preparing",
+    "target_digest": "eadcacf51a92d13465606e71a200617b95d8af67db250c8e4bbd8de00f95f880"
+  },
+  "target_id": "proposition"
+}
